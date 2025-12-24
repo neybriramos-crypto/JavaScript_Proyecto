@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mi perfil - Sistema de Usuarios</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+  <header class="bg-gray-800 p-4 flex justify-between items-center">
+    <h1 class="text-lg font-bold">Mi perfil</h1>
+    <div class="flex gap-2">
+      <a id="link-admin" href="admin.html" class="hidden px-3 py-1 bg-gray-700 rounded">Admin</a>
+      <button id="btn-logout" class="px-3 py-1 bg-red-600 rounded">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="flex-1 p-6">
+    <div class="max-w-xl mx-auto bg-gray-800 p-6 rounded-lg shadow-md">
+      <h2 class="text-xl font-bold mb-4">Datos básicos</h2>
+      <form id="profile-form" class="space-y-4">
+        <input id="profile-username" class="w-full px-3 py-2 rounded bg-gray-700" placeholder="Usuario" required />
+        <input id="profile-email" type="email" class="w-full px-3 py-2 rounded bg-gray-700" placeholder="Email" required />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input id="profile-firstname" class="w-full px-3 py-2 rounded bg-gray-700" placeholder="Nombres" required />
+          <input id="profile-lastname" class="w-full px-3 py-2 rounded bg-gray-700" placeholder="Apellidos" required />
+        </div>
+        <button type="submit" class="w-full bg-emerald-500 py-2 rounded">Guardar cambios</button>
+        <p id="profile-msg" class="text-green-400 text-sm min-h-[1rem]"></p>
+      </form>
+    </div>
+
+    <div class="max-w-xl mx-auto bg-gray-800 p-6 rounded-lg shadow-md mt-6">
+      <h3 class="text-lg font-semibold mb-3">Seguridad</h3>
+      <form id="password-form" class="space-y-4">
+        <input id="current-password" type="password" class="w-full px-3 py-2 rounded bg-gray-700" placeholder="Contraseña actual" required />
+        <input id="new-password" type="password" class="w-full px-3 py-2 rounded bg-gray-700" placeholder="Nueva contraseña" required />
+        <button type="submit" class="w-full bg-indigo-500 py-2 rounded">Actualizar contraseña</button>
+        <p id="password-msg" class="text-green-400 text-sm min-h-[1rem]"></p>
+        <p id="password-error" class="text-red-400 text-sm min-h-[1rem]"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="bg-gray-800 p-4 text-center text-gray-400">
+    <small>Proyecto final JavaScript</small>
+  </footer>
+
+  <script type="module" src="./js/profile-page.js"></script>
+</body>
+</html>
